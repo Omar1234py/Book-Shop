@@ -1,0 +1,46 @@
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #3498db;
+  color: white;
+}
+
+.nav .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.links {
+  display: flex;
+  list-style: none;
+}
+
+.links li {
+  margin-left: 1.5rem;
+  margin-top: 6px;
+}
+
+.links a {
+
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.links a:hover,
+.logo:hover {
+  color: #55ff00;
+}
+
+.btn:hover {
+  background-color: #166fe5; 
+  color: white; 
+  transform: scale(1.02); 
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+}

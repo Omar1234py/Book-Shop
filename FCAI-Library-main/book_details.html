@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Details</title>
+    <link rel="stylesheet" href="details.css" />
+</head>
+
+<body>
+    <nav>
+        <div class="nav">
+            <div class="logo">Library System</div>
+            <ul class="links">
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="books.html">Browse Books</a></li>
+                <li><a href="borrowed.html">My Books</a></li>
+                <li><a href="search_bar.html">Search</a></li>
+                <li><a href="admin_books.html">Manage Books</a></li>
+                <li><a href="login.html" class="btn">Log out</a></li>
+            </ul>
+        </div>
+    </nav>
+  
+    <div class="book-detail-container">
+        <div class="detail-cover">
+            <img id="detail-cover-img" src="" alt="Book Cover" />
+        </div>
+        <div class="detail-info">
+            <h1 id="detail-title"></h1>
+            <p class="author" id="detail-author"></p>
+
+            <div class="book-meta">
+                <p><strong>Genre:</strong> <span id="detail-genre"></span></p>
+                <p>
+                    <strong>Availability:</strong>
+                    <span id="detail-availability"></span>
+                </p>
+                <p><strong>Stock:</strong> <span id="detail-stock"></span></p>
+                <p><strong>Published:</strong> <span id="detail-published"></span></p>
+                <p><strong>Pages:</strong> <span id="detail-pages"></span></p>
+            </div>
+
+            <div class="synopsis">
+                <h3>Synopsis</h3>
+                <p id="detail-synopsis"></p>
+            </div>
+
+            <a href="books.html" class="back-btn">Back to Books</a>
+            <button class="details-btn borrow--btn unavailable-btn" id="borrowBtn">Borrow this book</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer">
+            <div class="footer-links">
+                <a href="#">&#8505; About Us</a> | <a href="#">&#9993; Contact</a> |
+                <a href="#">&#9871; Privacy Policy</a> |
+                <a href="#">&#9873; Terms of Service</a>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Library System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <h2>Confirm Borrow</h2>
+            <p id="modalText">Are you sure you want to borrow this book?</p>
+            <div class="modal-footer">
+                <button id="confirmBtn" class="confirm-btn">Confirm</button>
+                <button id="cancelBtn" class="cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const modal = document.getElementById("confirmationModal");
+            const confirmBtn = document.getElementById("confirmBtn");
+            const cancelBtn = document.getElementById("cancelBtn");
+            const modalText = document.getElementById("modalText");
+            const borrowBtn = document.getElementById("borrowBtn");
+            // console.log(borrowBtn)
+            let selectedBook = null;
+
+            borrowBtn.addEventListener("click", () => {
+                selectedBook = books[bookId];
+                if (selectedBook.stock <= 0) {
+                    alert("Sorry, this book is currently unavailable.");
+                    return;
+                }
+                modal.style.display = "flex";
+                document.body.style.overflow = "hidden";
+            });
+
+            confirmBtn.addEventListener("click", () => {
+                selectedBook.stock--;
+
+                document.getElementById("detail-stock").textContent = selectedBook.stock;
+
+                if (selectedBook.stock <= 0) {
+                    document.getElementById("detail-availability").textContent = "Checked Out";
+                    borrowBtn.textContent = "Unavailable";
+                    borrowBtn.disabled = true;
+                }
+
+                modal.style.display = "none";
+                document.body.style.overflow = "auto";
+            });
+
+            cancelBtn.addEventListener("click", () => {
+                modal.style.display = "none";
+                document.body.style.overflow = "auto";
+            });
+
+            window.addEventListener("click", (e) => {
+                if (e.target === modal) {
+                    modal.style.display = "none";
+                    document.body.style.overflow = "auto";
+                }
+            });
+        })
+        const urlParams = new URLSearchParams(window.location.search);
+        const bookId = urlParams.get('book');
+
+        const books = {
+            '1984': {
+                title: '1984',
+                author: 'George Orwell',
+                genre: 'Dystopian, Political Fiction',
+                availability: 'Available',
+                stock: '5',
+                published: '1949',
+                pages: '328',
+                cover: 'https://m.media-amazon.com/images/I/71kxa1-0mfL._AC_UF1000,1000_QL80_.jpg',
+                synopsis: '1984 is a dystopian novel by George Orwell published in 1949. The novel is set in Airstrip One, a province of the superstate Oceania in a world of perpetual war, omnipresent government surveillance, and public manipulation.'
+            },
+            'mockingbird': {
+                title: 'To Kill a Mockingbird',
+                author: 'Harper Lee',
+                genre: 'Southern Gothic, Bildungsroman',
+                availability: 'Available',
+                stock: '3',
+                published: '1960',
+                pages: '281',
+                cover: 'https://m.media-amazon.com/images/I/71X1p4TGlxL._AC_UF1000,1000_QL80_.jpg',
+                synopsis: 'To Kill a Mockingbird is a novel by Harper Lee published in 1960. It is set in the 1930s in the fictional town of Maycomb, Alabama, and follows the story of Scout Finch, her brother Jem, and their father Atticus, who defends a black man falsely accused of raping a white woman.'
+            },
+            'gatsby': {
+                title: 'The Great Gatsby',
+                author: 'F. Scott Fitzgerald',
+                genre: 'Tragedy, Jazz Age',
+                availability: 'Available',
+                stock: '7',
+                published: '1925',
+                pages: '180',
+                cover: 'https://m.media-amazon.com/images/I/71FTb9X6wsL._AC_UF1000,1000_QL80_.jpg',
+                synopsis: 'The Great Gatsby is a 1925 novel by American writer F. Scott Fitzgerald. Set in the Jazz Age on Long Island, the novel depicts narrator Nick Carraway\'s interactions with mysterious millionaire Jay Gatsby and Gatsby\'s obsession to reunite with his former lover, Daisy Buchanan.'
+            },
+            'pride': {
+                title: 'Pride and Prejudice',
+                author: 'Jane Austen',
+                genre: 'Romance, Classic',
+                availability: 'Checked Out',
+                stock: '0',
+                published: '1813',
+                pages: '279',
+                cover: 'https://shorturl.at/yEM3Y',
+                synopsis: 'Pride and Prejudice follows the turbulent relationship between Elizabeth Bennet, the daughter of a country gentleman, and Fitzwilliam Darcy, a rich aristocratic landowner. It explores the manners, upbringing, morality, education, and marriage in the society of the landed gentry of the British Regency.'
+            },
+            'hobbit': {
+                title: 'The Hobbit',
+                author: 'J.R.R. Tolkien',
+                genre: 'Fantasy, Adventure',
+                availability: 'Available',
+                stock: '4',
+                published: '1937',
+                pages: '310',
+                cover: 'https://shorturl.at/6vpd1',
+                synopsis: 'The Hobbit is a fantasy novel about the adventures of hobbit Bilbo Baggins, who is hired by the wizard Gandalf and thirteen dwarves to help them reclaim their treasure from the dragon Smaug. The story takes place in Middle-earth and serves as a prequel to The Lord of the Rings.'
+            },
+            'catcher': {
+                title: 'The Catcher in the Rye',
+                author: 'J.D. Salinger',
+                genre: 'Coming-of-age',
+                availability: 'Available',
+                stock: '2',
+                published: '1951',
+                pages: '234',
+                cover: 'https://m.media-amazon.com/images/I/81F5tUvh0JL._AC_UF1000,1000_QL80_.jpg',
+                synopsis: 'The Catcher in the Rye is a novel about a few days in the life of Holden Caulfield, a teenager who has been expelled from prep school. Disillusioned, he wanders New York City searching for truth and rails against the "phoniness" of the adult world.'
+            },
+            'lotr': {
+                title: 'The Lord of the Rings',
+                author: 'J.R.R. Tolkien',
+                genre: 'Fantasy, Adventure',
+                availability: 'On Hold',
+                stock: '0',
+                published: '1954',
+                pages: '1178',
+                cover: 'https://shorturl.at/hkf18',
+                synopsis: 'The Lord of the Rings is an epic high fantasy novel about the quest to destroy the One Ring, which was created by the Dark Lord Sauron to conquer Middle-earth. The story follows hobbits Frodo Baggins and Samwise Gamgee, and their companions on their dangerous mission.'
+            }
+        };
+
+        // Display book details
+        if (bookId && books[bookId]) {
+            const book = books[bookId];
+            document.getElementById('detail-title').textContent = book.title;
+            document.getElementById('detail-author').textContent = `by ${book.author}`;
+            document.getElementById('detail-genre').textContent = book.genre;
+            document.getElementById('detail-availability').textContent = book.availability;
+            document.getElementById('detail-stock').textContent = book.stock;
+            document.getElementById('detail-published').textContent = book.published;
+            document.getElementById('detail-pages').textContent = book.pages;
+            document.getElementById('detail-synopsis').textContent = book.synopsis;
+            document.getElementById('detail-cover-img').src = book.cover;
+            document.getElementById('detail-cover-img').alt = book.title;
+            document.getElementById('borrowBtn').setAttribute('data-stock', book.stock) = book.title;
+            document.getElementById('borrow-link').href = `book_borrow.html?book=${bookId}`;
+        } else {
+            // Redirect if book not found
+            window.location.href = 'books.html';
+        }
+        let persons = JSON.parse(localStorage.getItem('userEmail')) ;
+        if(persons.isAdmin=="User"){
+  const link = document.querySelector('a[href="admin_books.html"]');
+
+  if(link){
+    link.remove();
+  }
+}
+    </script>
+</body>
+
+</html>

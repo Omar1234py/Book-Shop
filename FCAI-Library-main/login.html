@@ -1,0 +1,131 @@
+<!Doctype html>
+<html>
+<head>
+<link rel="stylesheet" href="Authentication.css">
+<link rel="stylesheet" href="footer.css" />
+<title >
+  Log in
+</title>
+<style>
+
+  input[placeholder]{
+    margin-left:25%; 
+    display: flex;
+    flex-direction:row ;
+  }
+  div.form{
+    margin-top: 9%;
+    margin-bottom: 9.125%;
+  }
+</style>
+</head>
+
+<body>
+  <nav>
+    <div class="nav">
+      <div class="logo">Library System</div>
+      
+    </div>
+  </nav>
+  <div class="form" >
+    <h1 > Log in  </h1>
+  <hr>
+
+    <form method ="post"   >
+      
+      <br>
+      <div id="message" style="display:none; padding:10px; margin:10px; border-radius:5px;"></div>
+      <input  id="email" type="email" name="email" placeholder="Email address" required>
+    <br>
+      <input id="pass" type="password" name="pass" placeholder="Password" required>
+    <br>
+    
+      <input type="submit" value="Log in" >  
+
+    </form>
+<br><br>
+
+<a href="forget_password.html">Forgot password?</a>
+<br><br>
+<a href="Sign_up.html">create an account?</a>
+    <form>
+    </div>
+
+    <footer>
+      <div class="footer">
+        <div class="footer-links">
+            <a href="#">&#8505; About Us</a> |
+            <a href="#">&#9993; Contact</a> |
+            <a href="#">&#9871; Privacy Policy</a> |
+            <a href="#">&#9873; Terms of Service</a>
+        </div>
+        <div class="copyright">
+          <p>&copy; 2025 Local Library. All rights reserved .</p>
+        </div>
+      </div>
+    </footer>
+    
+    
+    
+    <script>
+    
+      function showMessage(text, type = "success") {
+          const message = document.getElementById('message');
+          message.textContent = text;
+          message.style.display = 'block';
+      
+          if (type === "success") {
+              message.style.backgroundColor = "#d4edda";
+              message.style.color = "#155724";
+              message.style.border = "1px solid #c3e6cb";
+          } else if (type === "error") {
+              message.style.backgroundColor = "#f8d7da";
+              messageDiv.style.color = "#721c24";
+              messageDiv.style.border = "1px solid #f5c6cb";
+          }
+      
+          setTimeout(() => {
+              messageDiv.style.display = 'none';
+          }, 3000);
+      }
+      
+     
+      const loginForm = document.querySelector('form');
+      
+      loginForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+      
+          const email = document.getElementById('email').value.trim();
+          const pass = document.getElementById('pass').value.trim();
+      
+          let persons = JSON.parse(localStorage.getItem('persons')) || [];
+      
+          const user = persons.find(person => person.email === email && person.pass === pass);
+      
+          if (user) {
+            
+              localStorage.setItem('userEmail', JSON.stringify(user));
+              
+              setTimeout(() => {
+                  window.location.href = "books.html";
+              }, 0);
+          } else {
+              showMessage('Incorrect email or password.', 'error');
+          }
+      });
+      let persons = JSON.parse(localStorage.getItem('userEmail')) ;
+      if(persons.isAdmin=="User"){
+  const link = document.querySelector('a[href="admin_books.html"]');
+
+  if(link){
+    link.remove();
+  }
+}
+      </script>
+      
+      
+      
+    
+  </body>
+
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="bowrrow.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Borrowed Books</title>
+</head>
+
+<body>
+      <nav>
+      <div class="nav">
+          <div class="logo">Library System</div>
+          <ul class="links">
+              <li><a href="profile.html">Profile</a></li>
+              <li><a href="books.html">Browse Books</a></li>
+              <li><a href="borrowed.html">My Books</a></li>
+              <li><a href="search_bar.html">Search</a></li>
+              <li><a href="admin_books.html">Manage Books</a></li>
+              <li><a href="login.html" class="btn">Log out</a></li>
+          </ul>
+      </div>
+  </nav>
+
+
+    <h2>My Borrowed Books</h2>
+
+
+    <div class="book-list">
+
+        <div class="book-wrapper">
+            <div class="book-cover">
+                <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/04fd096e-205c-4c04-bdde-7ce9bc718319/dewzz2e-cb4d421f-8f1d-48c7-b731-b5628873725b.png/v1/fill/w_1063,h_752,q_70,strp/ben_10__into_the_omniverse_by_thehawkdown_dewzz2e-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTM1OCIsInBhdGgiOiJcL2ZcLzA0ZmQwOTZlLTIwNWMtNGMwNC1iZGRlLTdjZTliYzcxODMxOVwvZGV3enoyZS1jYjRkNDIxZi04ZjFkLTQ4YzctYjczMS1iNTYyODg3MzcyNWIucG5nIiwid2lkdGgiOiI8PTE5MjAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.YoJ7okJU35mgexKvUP6hpbY1rCLs0XEwSL5VJ-Wgw4M"
+                    alt="Clean Code" width="130" />
+            </div>
+            <div class="book-info">
+                <h3 class="book-title">
+                    The History of Ben10: From Concept to Icon
+                </h3>
+                <p class="author">James Writington</p>
+                <div class="date">
+                    <p>Borrowed: 2025-01-12</p>
+                    <span class="date">Due: 2025-01-22</span>
+                </div>
+                <button class="return-btn">Return Book</button>
+            </div>
+        </div>
+
+        <div class="book-wrapper">
+            <div class="book-cover">
+                <img src="https://static.tvtropes.org/pmwiki/pub/images/30b3c8b82e9d2a3c7525c018fa869d2b.jpg" alt="Python Crash Course" width="110" />
+            </div>
+            <div class="book-info">
+                <h3 class="book-title">Ben10 Ultimate Alien</h3>
+                <p class="author">Emily Scribner</p>
+                <div class="date">
+                    <p>Borrowed: 2025-01-12</p>
+                    <span class="date">Due: 2025-01-22</span>
+                </div>
+                <button class="return-btn">Return Book</button>
+            </div>
+        </div>
+
+        <div class="book-wrapper">
+            <div class="book-cover">
+                <img src="https://m.media-amazon.com/images/I/71sZ6OmMgML._AC_UF1000,1000_QL80_.jpg" alt="JavaScript: The Definitive Guide" width="110" />
+            </div>
+            <div class="book-info">
+                <h3 class="book-title">The Ultimate Ben10 Collector's Guide</h3>
+                <p class="author">Robert Inkwell</p>
+                <div class="date">
+                    <p>Borrowed: 2024-12-15</p>
+                    <span class="date overdue">Overdue: 2025-01-05</span>
+                </div>
+                <button class="return-btn">Return Book</button>
+            </div>
+        </div>
+
+        <div class="book-wrapper">
+            <div class="book-cover">
+                <img src="https://m.media-amazon.com/images/M/MV5BYjE1N2EzYzQtMWExOC00N2FjLWEwYjMtNjdlNWUwYzQwMzEyXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Design Patterns" width="110" />
+            </div>
+            <div class="book-info">
+                <h3 class="book-title">
+                    Ben10 vs villages: The Ultimate Showdown
+                </h3>
+                <p class="author">
+                    Sarah Calligrapher
+                </p>
+                <div class="date">
+                    <p>Borrowed: 2025-01-10</p>
+                    <span class="date">Due: 2025-01-30</span>
+                </div>
+                <button class="return-btn">Return Book</button>
+            </div>
+        </div>
+    </div>
+    </div>
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-content">
+            <p>Are you sure you want to return this book?</p>
+            <div class="modal-buttons">
+                <button id="confirmYes">Yes</button>
+                <button id="confirmNo">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer">
+            <div class="footer-links">
+                <a href="#">&#8505; About Us</a> |
+                <a href="#">&#9993; Contact</a> |
+                <a href="#">&#9871; Privacy Policy</a> |
+                <a href="#">&#9873; Terms of Service</a>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Local Library. All rights reserved .</p>
+            </div>
+        </div>
+    </footer>
+</body>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const returnButtons = document.querySelectorAll(".return-btn");
+        const modal = document.getElementById("confirmModal");
+        const confirmYes = document.getElementById("confirmYes");
+        const confirmNo = document.getElementById("confirmNo");
+        let bookToRemove = null;
+
+        returnButtons.forEach((button) => {
+            button.addEventListener("click", function() {
+                bookToRemove = this.closest(".book-wrapper");
+                modal.classList.remove("hidden");;
+                document.body.style.overflow = "hidden";
+            });
+        });
+
+        confirmYes.addEventListener("click", function() {
+            if (bookToRemove) {
+                bookToRemove.remove();
+                bookToRemove = null;
+            }
+            modal.classList.add("hidden");
+            document.body.style.overflow = "unset";
+        });
+
+        confirmNo.addEventListener("click", function() {
+            bookToRemove = null;
+            modal.classList.add("hidden");
+            document.body.style.overflow = "unset";
+        });
+    });
+    let persons = JSON.parse(localStorage.getItem('userEmail')) ;
+    if(persons.isAdmin=="User"){
+  const link = document.querySelector('a[href="admin_books.html"]');
+
+  if(link){
+    link.remove();
+  }
+}
+</script>
+
+
+</html>

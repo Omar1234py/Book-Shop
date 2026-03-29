@@ -1,0 +1,34 @@
+body{
+  background-color: wheat;
+}
+#drop-area {
+border: 2px dashed #ccc;
+border-radius: 10px;
+padding: 20px;
+text-align: center;
+width: 300px;
+margin: 20px auto;
+transition: 0.3s;
+background-color: #ccc;
+}
+#drop-area.highlight {
+border-color: green;
+}
+#preview img {
+max-width: 100%;
+margin-top: 10px;
+border-radius: 8px;
+}
+#plus{
+font-size: 100px;
+}
+input{
+width: 200px;
+}
+#f{
+  display: inline-block;
+  border-radius: 10px;
+  text-align: center;
+  background-color: #ccc;
+  margin-top: 5px;
+}

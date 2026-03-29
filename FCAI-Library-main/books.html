@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books</title>
+    <link rel="stylesheet" href="books.css">
+</head>
+
+<body>
+    <nav>
+        <div class="nav">
+            <div class="logo">Library System</div>
+            <ul class="links">
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="books.html">Browse Books</a></li>
+                <li><a href="borrowed.html">My Books</a></li>
+                <li><a href="search_bar.html">Search</a></li>
+                <li><a href="admin_books.html">Manage Books</a></li>
+                <li><a href="login.html" class="btn">Log out</a></li>
+            </ul>
+        </div>
+    </nav>
+  
+
+    <h2>Available Books</h2>
+
+    <div class="book-list">
+        <div class="book">
+            <div class="book-cover">
+                <img src="https://m.media-amazon.com/images/I/71kxa1-0mfL._AC_UF1000,1000_QL80_.jpg" alt="1984" width="130">
+            </div>
+            <div class="book-info">
+                <h3 class="book-title">1984</h3>
+                <p class="author">George Orwell</p>
+                <p><strong>Genre:</strong> Dystopian, Political Fiction</p>
+                <p><strong>Availability:</strong> Available</p>
+                <p><strong>Stock:</strong> <span class="stock">5</span></p>
+                <a href="book_details.html?book=1984" class="details-btn">View Details</a>
+                <button class="details-btn borrow--btn" data-stock="5">Borrow book</button>
+            </div>
+        </div>
+
+        <div class="book">
+            <div class="book-cover">
+                <img src="https://m.media-amazon.com/images/I/71X1p4TGlxL._AC_UF1000,1000_QL80_.jpg" alt="To Kill a Mockingbird" width="130">
+            </div>
+            <div class="book-info">
+                <h3 class="book-title">To Kill a Mockingbird</h3>
+                <p class="author">Harper Lee</p>
+                <p><strong>Genre:</strong> Southern Gothic, Bildungsroman</p>
+                <p><strong>Availability:</strong> Available</p>
+                <p><strong>Stock:</strong> <span class="stock">3</span></p>
+                <a href="book_details.html?book=mockingbird" class="details-btn">View Details</a>
+                <button class="details-btn borrow--btn" data-stock="3">Borrow book</button>
+            </div>
+        </div>
+
+        <div class="book">
+            <div class="book-cover">
+                <img src="https://m.media-amazon.com/images/I/71FTb9X6wsL._AC_UF1000,1000_QL80_.jpg" alt="The Great Gatsby" width="130">
+            </div>
+            <div class="book-info">
+                <h3 class="book-title">The Great Gatsby</h3>
+                <p class="author">F. Scott Fitzgerald</p>
+                <p><strong>Genre:</strong> Tragedy, Jazz Age</p>
+                <p><strong>Availability:</strong> Available</p>
+                <p><strong>Stock:</strong> <span class="stock">7</span></p>
+                <a href="book_details.html?book=gatsby" class="details-btn">View Details</a>
+                <button class="details-btn borrow--btn" data-stock="7">Borrow book</button>
+            </div>
+        </div>
+
+        <div class="book">
+            <div class="book-cover">
+                <img src="https://shorturl.at/yEM3Y" alt="Pride and Prejudice" width="130">
+            </div>
+            <div class="book-info">
+                <h3 class="book-title">Pride and Prejudice</h3>
+                <p class="author">Jane Austen</p>
+                <p><strong>Genre:</strong> Romance, Classic</p>
+                <p><strong>Availability:</strong> <span class="unavailable">Checked Out</span></p>
+                <p><strong>Stock:</strong> <span class="stock">0</span></p>
+                <a href="book_details.html?book=pride" class="details-btn">View Details</a>
+                <button class="details-btn borrow--btn unavailable-btn" data-stock="0">Borrow book</button>
+            </div>
+        </div>
+
+        <div class="book">
+            <div class="book-cover">
+                <img src="https://shorturl.at/6vpd1" alt="The Hobbit" width="130">
+            </div>
+            <div class="book-info">
+                <h3 class="book-title">The Hobbit</h3>
+                <p class="author">J.R.R. Tolkien</p>
+                <p><strong>Genre:</strong> Fantasy, Adventure</p>
+                <p><strong>Availability:</strong> Available</p>
+                <p><strong>Stock:</strong> <span class="stock">4</span></p>
+                <a href="book_details.html?book=hobbit" class="details-btn">View Details</a>
+                <button class="details-btn borrow--btn" data-stock="4">Borrow book</button>
+            </div>
+        </div>
+
+        <div class="book">
+            <div class="book-cover">
+                <img src="https://m.media-amazon.com/images/I/81F5tUvh0JL._AC_UF1000,1000_QL80_.jpg" alt="The Catcher in the Rye" width="130">
+            </div>
+            <div class="book-info">
+                <h3 class="book-title">The Catcher in the Rye</h3>
+                <p class="author">J.D. Salinger</p>
+                <p><strong>Genre:</strong> Coming-of-age</p>
+                <p><strong>Availability:</strong> Available</p>
+                <p><strong>Stock:</strong> <span class="stock">2</span></p>
+                <a href="book_details.html?book=catcher" class="details-btn">View Details</a>
+                <button class="details-btn borrow--btn" data-stock="2">Borrow book</button>
+            </div>
+        </div>
+
+        <div class="book">
+            <div class="book-cover">
+                <img src="https://shorturl.at/hkf18" alt="The Lord of the Rings" width="130">
+            </div>
+            <div class="book-info">
+                <h3 class="book-title">The Lord of the Rings</h3>
+                <p class="author">J.R.R. Tolkien</p>
+                <p><strong>Genre:</strong> Fantasy, Adventure</p>
+                <p><strong>Availability:</strong> <span class="unavailable">On Hold</span></p>
+                <p><strong>Stock:</strong> <span class="stock">0</span></p>
+                <a href="book_details.html?book=lotr" class="details-btn">View Details</a>
+                <button class="details-btn borrow--btn unavailable-btn" data-stock="0">Borrow book</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer">
+            <div class="footer-links">
+                <a href="#">&#8505; About Us</a> |
+                <a href="#">&#9993; Contact</a> |
+                <a href="#">&#9871; Privacy Policy</a> |
+                <a href="#">&#9873; Terms of Service</a>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Library System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Confirm Borrow</h2>
+                <p>Are you sure you want to borrow this book?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="confirmBtn" class="confirm-btn">Confirm</button>
+                <button id="cancelBtn" class="cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const borrowButtons = document.querySelectorAll('.borrow--btn');
+        const modal = document.getElementById('confirmationModal');
+        const confirmBtn = document.getElementById('confirmBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        let currentButton = null;
+        let currentStockElement = null;
+
+        borrowButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                currentButton = event.target;
+                const bookInfo = currentButton.closest('.book-info');
+                currentStockElement = bookInfo.querySelector('.stock');
+                let currentStock = parseInt(currentStockElement.textContent);
+
+                if (currentStock > 0) {
+                    modal.style.display = "block";
+                    document.body.style.overflow = "hidden";
+                } else {
+                    alert("Sorry, this book is out of stock.");
+                }
+            });
+        });
+
+        confirmBtn.addEventListener('click', () => {
+            let currentStock = parseInt(currentStockElement.textContent);
+            currentStock -= 1;
+            currentStockElement.textContent = currentStock;
+            modal.style.display = "none";
+            document.body.style.overflow = "auto";
+        });
+
+        cancelBtn.addEventListener('click', () => {
+            modal.style.display = "none";
+            document.body.style.overflow = "auto";
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        });
+    });
+    let persons = JSON.parse(localStorage.getItem('userEmail')) ;
+    if(persons.isAdmin=="User"){
+  const link = document.querySelector('a[href="admin_books.html"]');
+
+  if(link){
+    link.remove();
+  }
+}
+</script>
+
+</html>
